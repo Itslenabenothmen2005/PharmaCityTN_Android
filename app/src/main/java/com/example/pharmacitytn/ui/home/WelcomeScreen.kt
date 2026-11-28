@@ -2,6 +2,7 @@ package com.example.pharmacitytn.ui.home
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -16,6 +17,7 @@ import com.example.pharmacitytn.ui.theme.PharmaCityTNTheme
 fun WelcomeScreen(
     title: String,
     subtitle: String,
+    onNextClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -27,6 +29,9 @@ fun WelcomeScreen(
         StatusChip(label = "Transmise à la CNAM", tone = StatusTone.Neutral)
         StatusChip(label = "Acceptée", tone = StatusTone.Positive)
         StatusChip(label = "Refusée", tone = StatusTone.Negative)
+        Button(onClick = onNextClick) {
+            Text(text = "Aller au deuxième écran")
+        }
     }
 }
 
@@ -36,7 +41,8 @@ fun WelcomeScreenPreview() {
     PharmaCityTNTheme {
         WelcomeScreen(
             title = "PharmaCityTN",
-            subtitle = "Disponibilité des médicaments en Tunisie"
+            subtitle = "Disponibilité des médicaments en Tunisie",
+            onNextClick = {}
         )
     }
 }

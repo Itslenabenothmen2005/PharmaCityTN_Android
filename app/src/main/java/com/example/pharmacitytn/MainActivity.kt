@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.pharmacitytn.ui.home.WelcomeScreen
+import com.example.pharmacitytn.ui.navigation.AppNavigation
 import com.example.pharmacitytn.ui.theme.PharmaCityTNTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,9 +19,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             PharmaCityTNTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    WelcomeScreen(
-                        title = "PharmaCityTN",
-                        subtitle = "Disponibilité des médicaments en Tunisie",
+                    AppNavigation(
                         modifier = Modifier
                             .padding(innerPadding)
                             .padding(16.dp)
