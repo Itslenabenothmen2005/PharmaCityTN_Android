@@ -1,0 +1,42 @@
+package com.example.pharmacitytn.ui.home
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.example.pharmacitytn.ui.components.StatusChip
+import com.example.pharmacitytn.ui.components.StatusTone
+import com.example.pharmacitytn.ui.theme.PharmaCityTNTheme
+
+@Composable
+fun WelcomeScreen(
+    title: String,
+    subtitle: String,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(text = title, style = MaterialTheme.typography.headlineLarge)
+        Text(text = subtitle, style = MaterialTheme.typography.bodyLarge)
+        StatusChip(label = "Transmise à la CNAM", tone = StatusTone.Neutral)
+        StatusChip(label = "Acceptée", tone = StatusTone.Positive)
+        StatusChip(label = "Refusée", tone = StatusTone.Negative)
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun WelcomeScreenPreview() {
+    PharmaCityTNTheme {
+        WelcomeScreen(
+            title = "PharmaCityTN",
+            subtitle = "Disponibilité des médicaments en Tunisie"
+        )
+    }
+}
