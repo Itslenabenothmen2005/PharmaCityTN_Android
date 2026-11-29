@@ -18,6 +18,7 @@ fun MedicineDto.toDomain(): Medicine {
         supplyMode = SupplyMode.entries.firstOrNull { it.name == supplyMode }
             ?: SupplyMode.Stock,
         lowStockThreshold = lowStockThreshold.toInt(),
+        canBeOrdered = canBeOrdered,
         category = category,
         reference = reference,
         description = description
@@ -37,6 +38,7 @@ fun Medicine.toDto(): MedicineDto {
         prescriptionRequired = prescriptionRequired,
         supplyMode = supplyMode.name,
         lowStockThreshold = lowStockThreshold.toLong(),
+        canBeOrdered = canBeOrdered,
         category = category,
         reference = reference,
         description = description

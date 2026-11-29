@@ -11,6 +11,7 @@ data class MedicineDto(
     val quantity: Long = 0L,
     val prescriptionRequired: Boolean = false,
     val supplyMode: String = "Stock",
+    val canBeOrdered: Boolean = false,
     val lowStockThreshold: Long = 5L,
     val category: String = "",
     val reference: String = "",

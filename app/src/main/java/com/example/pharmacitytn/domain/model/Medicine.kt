@@ -11,6 +11,7 @@ data class Medicine(
     val quantity: Int,
     val prescriptionRequired: Boolean,
     val supplyMode: SupplyMode,
+    val canBeOrdered: Boolean = false,
     val lowStockThreshold: Int = 5,
     val category: String = "",
     val reference: String = "",
