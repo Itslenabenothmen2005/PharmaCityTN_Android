@@ -35,8 +35,12 @@ android {
     buildFeatures {
         compose = true
     }
-}
 
+
+}
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
 dependencies {
 
     implementation(platform(libs.androidx.compose.bom))
@@ -52,7 +56,6 @@ dependencies {
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
     testImplementation(libs.junit)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 
     androidTestImplementation(libs.androidx.espresso.core)
@@ -62,4 +65,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(kotlin("test"))
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
 }
