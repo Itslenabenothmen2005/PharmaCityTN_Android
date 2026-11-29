@@ -3,8 +3,8 @@ package com.example.pharmacitytn.domain.usecase
 import com.example.pharmacitytn.domain.model.AvailabilityStatus
 import com.example.pharmacitytn.domain.model.Medicine
 import com.example.pharmacitytn.domain.model.SupplyMode
-
-class ComputeAvailabilityStatusUseCase {
+import javax.inject.Inject
+class ComputeAvailabilityStatusUseCase @Inject constructor() {
 
     operator fun invoke(medicine: Medicine): AvailabilityStatus {
         return when (medicine.supplyMode) {
