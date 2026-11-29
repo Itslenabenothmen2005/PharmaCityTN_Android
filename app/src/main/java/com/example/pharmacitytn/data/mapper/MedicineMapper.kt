@@ -2,7 +2,7 @@ package com.example.pharmacitytn.data.mapper
 
 import com.example.pharmacitytn.data.remote.dto.MedicineDto
 import com.example.pharmacitytn.domain.model.Medicine
-import com.example.pharmacitytn.domain.model.SupplyMode
+
 
 fun MedicineDto.toDomain(): Medicine {
     return Medicine(
@@ -15,8 +15,7 @@ fun MedicineDto.toDomain(): Medicine {
         priceMillimes = priceMillimes,
         quantity = quantity.toInt(),
         prescriptionRequired = prescriptionRequired,
-        supplyMode = SupplyMode.entries.firstOrNull { it.name == supplyMode }
-            ?: SupplyMode.Stock,
+        supplyMode = supplyMode.toSupplyMode(),
         lowStockThreshold = lowStockThreshold.toInt(),
         canBeOrdered = canBeOrdered,
         category = category,
