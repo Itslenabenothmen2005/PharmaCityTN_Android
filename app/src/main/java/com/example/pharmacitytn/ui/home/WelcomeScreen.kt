@@ -10,13 +10,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.pharmacitytn.ui.components.StatusChip
-import com.example.pharmacitytn.ui.components.StatusTone
 import com.example.pharmacitytn.ui.theme.PharmaCityTNTheme
 
 @Composable
 fun WelcomeScreen(
     title: String,
     subtitle: String,
+    uiState: WelcomeUiState,
+    onNextStatusClick: () -> Unit,
     onNextClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -26,9 +27,10 @@ fun WelcomeScreen(
     ) {
         Text(text = title, style = MaterialTheme.typography.headlineLarge)
         Text(text = subtitle, style = MaterialTheme.typography.bodyLarge)
-        StatusChip(label = "Transmise à la CNAM", tone = StatusTone.Neutral)
-        StatusChip(label = "Acceptée", tone = StatusTone.Positive)
-        StatusChip(label = "Refusée", tone = StatusTone.Negative)
+        StatusChip(label = uiState.status.label, tone = uiState.status.tone)
+        Button(onClick = onNextStatusClick) {
+            Text(text = "Statut suivant")
+        }
         Button(onClick = onNextClick) {
             Text(text = "Aller au deuxième écran")
         }
@@ -42,6 +44,8 @@ fun WelcomeScreenPreview() {
         WelcomeScreen(
             title = "PharmaCityTN",
             subtitle = "Disponibilité des médicaments en Tunisie",
+            uiState = WelcomeUiState(),
+            onNextStatusClick = {},
             onNextClick = {}
         )
     }
