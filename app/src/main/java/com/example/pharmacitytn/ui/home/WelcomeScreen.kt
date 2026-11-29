@@ -53,7 +53,7 @@ fun WelcomeScreen(
         }
 
         Button(onClick = onNextClick) {
-            Text(text = "Aller au deuxième écran")
+            Text(text = "Voir les médicaments")
         }
     }
 }

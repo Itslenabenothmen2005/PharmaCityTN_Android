@@ -10,7 +10,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.pharmacitytn.ui.home.WelcomeScreen
 import com.example.pharmacitytn.ui.home.WelcomeViewModel
-import com.example.pharmacitytn.ui.second.SecondScreen
+import com.example.pharmacitytn.ui.medicines.MedicineListScreen
+import com.example.pharmacitytn.ui.medicines.MedicineListViewModel
 
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
@@ -31,11 +32,17 @@ fun AppNavigation(modifier: Modifier = Modifier) {
                 uiState = uiState,
                 onNextStatusClick = viewModel::onNextStatusClick,
                 onRetryClick = viewModel::onRetryClick,
-                onNextClick = { navController.navigate(Screen.Second.route) }
+                onNextClick = { navController.navigate(Screen.Medicines.route) }
             )
         }
-        composable(route = Screen.Second.route) {
-            SecondScreen(onBackClick = { navController.popBackStack() })
+        composable(route = Screen.Medicines.route) {
+            val viewModel: MedicineListViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+            MedicineListScreen(
+                uiState = uiState,
+                onBackClick = { navController.popBackStack() }
+            )
         }
     }
 }
