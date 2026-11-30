@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "258402322354",
+    "project_id": "pharmacitytn-51eb2",
+    "storage_bucket": "pharmacitytn-51eb2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:258402322354:android:f36f3aaa6c88df960cc6ab",
+        "android_client_info": {
+          "package_name": "com.example.pharmacitytn"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBYTWPeFrbgJt0-TdTd2zFLTH9XXYMoKlc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
